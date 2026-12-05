@@ -428,6 +428,7 @@ html.js .cnt { display:block; }
 html.js #fs { display:inline-flex; }
 html.js .vprog { display:block; flex:none; height:4px; background:rgba(255,255,255,.14); }
 html.js .vprog i { display:block; height:100%; width:0; background:#2563EB; transition:width .25s ease; }
+html.js .vstage { touch-action:pan-y pinch-zoom; }
 html.js .vstage { flex:1; min-height:0; position:relative; overflow:hidden; background:#0A1628; }
 html.js.m .vstage { overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
 html.js .vwrap { position:absolute; overflow:hidden; box-shadow:0 12px 50px rgba(0,0,0,.55); border-radius:6px; }
@@ -874,7 +875,7 @@ html.js .vbot { flex:none; display:flex; align-items:center; justify-content:cen
     <button class="vbtn" id="prev" type="button" aria-label="Previous slide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Previous</span></button>
     <div class="vdots" id="dots"></div>
     <button class="vbtn" id="next" type="button" aria-label="Next slide"><span class="lbl">Next</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <a class="vbtn pri" id="cta" href="/local-authority#start" hidden>Request Your Website Strategy</a>
+    <a class="vbtn pri" id="cta" href="/local-authority#book" hidden>Request Your Website Strategy</a>
   </nav>
 </div>
 <script>
@@ -951,14 +952,47 @@ html.js .vbot { flex:none; display:flex; align-items:center; justify-content:cen
     if (handled) e.preventDefault();
   });
   // swipe
-  var tx = 0, ty = 0, tt = 0, tracking = false;
+  var tx = 0, ty = 0, tt = 0, tracking = false, lastSwipe = 0;
   stage.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) { tracking = false; return; } tracking = true; tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); }, { passive: true });
   stage.addEventListener('touchend', function (e) {
     if (!tracking) return; tracking = false;
     var c = e.changedTouches[0], dx = c.clientX - tx, dy = c.clientY - ty;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - tt < 1000) { if (dx < 0) next(); else prev(); }
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - tt < 1000) { lastSwipe = Date.now(); if (dx < 0) next(); else prev(); }
   }, { passive: true });
   stage.addEventListener('touchcancel', function () { tracking = false; }, { passive: true });
+  // click or tap on a non-interactive part of the slide advances (Paul t498u). Links, buttons and other controls keep
+  // their own behaviour; a drag, a text selection, a double/triple click, a modified click or a swipe never advances.
+  var clickT = 0, dx0 = null, dy0 = null;
+  function hasSel() { var q = window.getSelection && window.getSelection(); return !!(q && String(q).length); }
+  stage.addEventListener('mousedown', function (e) { dx0 = e.clientX; dy0 = e.clientY; });
+  stage.addEventListener('click', function (e) {
+    if (e.detail > 1) { clearTimeout(clickT); return; }
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.defaultPrevented) return;
+    if (e.target.closest && e.target.closest('a, button, input, textarea, select, summary, label, iframe, video, audio, [role="button"], [tabindex]')) return;
+    var moved = dx0 !== null && Math.abs(e.clientX - dx0) + Math.abs(e.clientY - dy0) > 6; dx0 = dy0 = null;
+    if (moved) return;
+    if (hasSel() || Date.now() - lastSwipe < 500) return;
+    clearTimeout(clickT);
+    clickT = setTimeout(function () { if (!hasSel()) next(); }, 200);
+  });
+  // Netlify deploy-preview toolbar (present only on preview URLs, never on bluedigix.com): it is fixed over the bottom of
+  // the page and swallowed clicks on the slide controls, so lift the viewer above it while it is there.
+  var nfp = null, nfpRO = null;
+  function fitPreviewBar() {
+    if (!nfp || !nfp.isConnected) {
+      nfp = document.querySelector('div[data-netlify-deploy-id] iframe, iframe[src*="app.netlify.com/cdp"]');
+      if (nfp && window.ResizeObserver) { nfpRO = nfpRO || new ResizeObserver(fitPreviewBar); nfpRO.observe(nfp); }
+    }
+    var h = 0;
+    if (nfp && !(document.fullscreenElement || document.webkitFullscreenElement)) {
+      var r = nfp.getBoundingClientRect();
+      if (r.height > 0 && r.height <= 120 && r.bottom >= window.innerHeight - 4) h = Math.ceil(r.height);
+    }
+    viewer.style.bottom = h ? h + 'px' : '';
+  }
+  if (window.MutationObserver) new MutationObserver(fitPreviewBar).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('resize', fitPreviewBar); document.addEventListener('fullscreenchange', fitPreviewBar); document.addEventListener('webkitfullscreenchange', fitPreviewBar);
+  fitPreviewBar();
   // full screen (hidden where unsupported)
   var fsOn = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
   if (fsOn) {
