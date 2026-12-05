@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0A1628">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Local Authority Websites: Product Specification &amp; Deliverables | Blue Digix</title>
+<style>
+/* Blue Digix — shared print stylesheet for Local Authority Websites documents (US Letter). */
+@font-face { font-family: 'Outfit'; src: url('/assets/local-authority/web/fonts/Outfit.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url('/assets/local-authority/web/fonts/DMSans.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
+:root {
+  --bg: #FAF8F5; --bg-warm: #F3F0EB; --bg-cool: #EEF2F7; --card: #FFFFFF;
+  --navy: #0A1628; --navy-mid: #1B2B44; --navy-light: #2D4263;
+  --accent: #2563EB; --accent-soft: rgba(37,99,235,0.08);
+  --text: #1A1A1A; --text2: #5C5C5C; --muted: #8A8A8A;
+  --border: rgba(0,0,0,0.09); --border-strong: rgba(0,0,0,0.16);
+  --hd: 'Outfit', sans-serif; --bd: 'DM Sans', sans-serif;
+  --ok: #15803D; --ok-soft: rgba(34,197,94,0.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #4B5563; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: var(--bd); color: var(--text); font-size: 15.68px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+@media screen { .page { margin: 24px auto; box-shadow: 0 10px 40px rgba(0,0,0,0.35); } }
+
+.page { width: 816px; height: 1056px; position: relative; overflow: hidden; background: var(--card); padding: 60px 67px 82px; break-after: page; page-break-after: always; display: flex; flex-direction: column; }
+.page.dark { background: var(--navy); color: white; }
+.page.dark::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 18% 82%, rgba(37,99,235,0.2) 0%, transparent 60%); pointer-events: none; }
+.page > * { position: relative; z-index: 1; }
+.page.cream { background: var(--bg); }
+
+.runhead { display: flex; justify-content: space-between; align-items: center; font-size: 11.95px; color: var(--muted); margin-bottom: 31px; letter-spacing: 0.02em; }
+.logo { font-family: var(--hd); font-weight: 700; color: var(--navy); font-size: 18.67px; letter-spacing: -0.3px; }
+.logo span { color: var(--accent); }
+.dark .logo { color: white; }
+.pfoot { position: absolute; left: 67px; right: 67px; bottom: 36px; display: flex; justify-content: space-between; font-size: 11.35px; color: var(--muted); z-index: 2; }
+.pfoot a { color: var(--muted); }
+.dark .pfoot, .dark .pfoot a { color: rgba(255,255,255,0.45); }
+
+.eyebrow { font-weight: 700; font-size: 11.65px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.dark .eyebrow { color: rgba(255,255,255,0.6); }
+h1 { font-family: var(--hd); font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; color: var(--navy); }
+.dark h1 { color: white; }
+h2 { font-family: var(--hd); font-weight: 700; font-size: 29.87px; letter-spacing: -0.022em; line-height: 1.1; color: var(--navy); margin-bottom: 6px; }
+h2 .sec { display: inline-block; min-width: 33px; color: var(--accent); }
+h3 { font-family: var(--hd); font-weight: 600; font-size: 17.17px; color: var(--navy); line-height: 1.25; letter-spacing: -0.005em; }
+.lead { font-size: 15.68px; color: var(--text2); line-height: 1.55; max-width: 614px; }
+.small { font-size: 12.54px; color: var(--muted); line-height: 1.45; }
+.section { margin-bottom: 29px; }
+.section:last-child { margin-bottom: 0; }
+
+table.fb { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-top: 10px; font-size: 14.04px; }
+.fb th { background: var(--navy); color: white; font-family: var(--hd); font-weight: 600; font-size: 12.84px; text-align: left; padding: 7px 12px; letter-spacing: 0.02em; }
+.fb td { padding: 7px 12px; border-top: 1px solid var(--border); vertical-align: top; line-height: 1.4; }
+.fb td:first-child { font-weight: 600; color: var(--navy); width: 44%; }
+.fb td:last-child { color: var(--text2); }
+.fb tr:nth-child(even) td { background: var(--bg); }
+
+.tiles { display: grid; gap: 10px; }
+.t2 { grid-template-columns: 1fr 1fr; } .t3 { grid-template-columns: repeat(3, 1fr); } .t4 { grid-template-columns: repeat(4, 1fr); }
+.tile { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: white; }
+.tile.soft { background: var(--bg); }
+.tile.cool { background: var(--bg-cool); border-color: rgba(37,99,235,0.2); }
+.tile.navy { background: var(--navy); color: white; border: none; }
+.tile.navy h3 { color: white; }
+.tile p { font-size: 13.44px; color: var(--text2); margin-top: 3px; line-height: 1.42; }
+.tile.navy p { color: rgba(255,255,255,0.72); }
+
+.stat { font-family: var(--hd); font-weight: 700; font-size: 38.83px; letter-spacing: -0.03em; line-height: 1; color: var(--navy); }
+.dark .stat { color: white; }
+.stat-l { font-size: 12.84px; color: var(--text2); margin-top: 5px; line-height: 1.35; }
+.dark .stat-l { color: rgba(255,255,255,0.65); }
+
+ul.ck { list-style: none; display: grid; gap: 6px; }
+ul.ck.c2 { grid-template-columns: 1fr 1fr; column-gap: 18px; }
+ul.ck li { display: flex; gap: 8px; align-items: flex-start; font-size: 14.04px; line-height: 1.4; color: var(--text); }
+ul.ck li::before { content: ''; flex-shrink: 0; width: 13px; height: 13px; margin-top: 2px; border-radius: 50%; background: var(--ok-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%2315803D' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat; }
+ul.ck.x li::before { background: #F1F1F1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' fill='none' stroke='%239CA3AF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/10px no-repeat; }
+.note { margin-top: 10px; background: var(--bg-cool); border-radius: 8px; padding: 9px 12px; font-size: 13.14px; color: var(--navy); line-height: 1.45; }
+.note.warm { background: #FFFBEB; color: #78350F; }
+.pill { display: inline-block; font-size: 11.35px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; background: var(--accent-soft); color: var(--accent); }
+
+/* editable template fields */
+.f { display: inline-block; min-width: 106px; padding: 1px 7px; border-radius: 4px; background: #FEF3C7; color: #92400E; border: 1px dashed rgba(217,119,6,0.55); font-size: 12.84px; font-weight: 600; font-family: var(--bd); line-height: 1.5; }
+.f.w { display: block; min-height: 35px; }
+.box .f.w { min-height: 86px; }
+.filled .f { background: transparent; border: none; color: var(--navy); padding: 0; min-width: 0; font-size: inherit; }
+.v { font-weight: 600; color: var(--navy); }
+
+
+.cover h1 { font-size: 68.69px; margin-top: 14px; }
+.cover .sub { font-size: 20.16px; line-height: 1.45; color: rgba(255,255,255,0.72); margin-top: 16px; max-width: 566px; }
+.cover .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: auto; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.14); }
+.cover .stats .stat { font-size: 41.81px; }
+.toc { margin-top: 53px; max-width: 538px; }
+.toc-h { font-size: 11.95px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+.toc ol { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 7px 28px; }
+.toc li { font-size: 14.93px; color: rgba(255,255,255,0.82); display: flex; gap: 10px; }
+.toc li b { color: #60A5FA; font-family: var(--hd); width: 12px; }
+.cover .meta { margin-top: 26px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 13.44px; color: rgba(255,255,255,0.6); }
+.cover .meta a { color: white; font-weight: 600; }
+.cover .doc-type { display: inline-flex; gap: 8px; align-items: center; font-size: 11.95px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.65); border: 1px solid rgba(255,255,255,0.22); border-radius: 20px; padding: 5px 12px; margin-top: 86px; }
+.pkg { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 14.34px; margin-top: 10px; }
+.pkg th, .pkg td { padding: 8px 12px; border-top: 1px solid var(--border); text-align: right; }
+.pkg th:first-child, .pkg td:first-child { text-align: left; }
+.pkg thead th { background: var(--navy); color: white; border-top: none; font-family: var(--hd); font-weight: 600; font-size: 14.04px; }
+.pkg tbody td:first-child { font-weight: 600; color: var(--navy); }
+.pkg tbody td { color: var(--text); }
+.pkg tr.money td { background: var(--bg); font-weight: 700; color: var(--navy); font-family: var(--hd); font-size: 16.43px; }
+.qa-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 12px; }
+.qa { border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; background: white; display: flex; gap: 9px; align-items: flex-start; }
+.qa .n { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--navy); color: white; font-family: var(--hd); font-weight: 700; font-size: 11.95px; display: grid; place-items: center; }
+.qa b { display: block; font-size: 13.74px; color: var(--navy); line-height: 1.25; }
+.qa span { display: block; font-size: 12.25px; color: var(--text2); line-height: 1.35; margin-top: 2px; }
+.cert-strip { margin-top: 14px; display: grid; grid-template-columns: 144px 1fr; gap: 16px; align-items: center; background: var(--navy); color: white; border-radius: 12px; padding: 16px 18px; }
+.cert-mini { background: white; border-radius: 6px; height: 110px; padding: 9px; display: flex; flex-direction: column; gap: 5px; box-shadow: 0 8px 20px rgba(0,0,0,0.35); }
+.cert-mini i { display: block; height: 5px; border-radius: 3px; background: #E7E3DC; }
+.cert-mini b { font-family: var(--hd); color: var(--navy); font-size: 11.05px; }
+.cert-mini .ok { margin-top: auto; align-self: flex-start; font-size: 9.56px; font-weight: 700; color: var(--ok); background: var(--ok-soft); padding: 2px 6px; border-radius: 10px; }
+.cert-strip h3 { color: white; } .cert-strip p { font-size: 13.44px; color: rgba(255,255,255,0.72); margin-top: 4px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cta-box { margin-top: auto; background: var(--accent); color: white; border-radius: 12px; padding: 16px 20px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: center; }
+.cta-box h3 { color: white; font-size: 20.91px; }
+.cta-box p { font-size: 13.74px; color: rgba(255,255,255,0.9); margin-top: 3px; }
+.cta-box .links { font-size: 14.34px; line-height: 1.7; }
+.cta-box a { color: white; font-weight: 600; }
+.journey { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 10px; }
+.journey div { background: var(--bg-cool); border-radius: 8px; padding: 8px 8px; font-size: 11.95px; color: var(--navy); font-weight: 600; text-align: center; line-height: 1.3; position: relative; }
+.journey div:last-child { background: var(--accent); color: white; }
+.phx{background:#FFF59D;color:#5a4a00;padding:1px 6px;border-radius:4px;font-weight:700}
+
+
+/* ---- web viewer chrome (added; the slide/page design above is Claude's, unchanged) ---- */
+.vbtn { display:inline-flex; align-items:center; gap:8px; font:600 14px/1 'DM Sans',system-ui,sans-serif; color:#fff; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:10px; padding:10px 14px; min-height:40px; cursor:pointer; text-decoration:none; white-space:nowrap; }
+.vbtn:hover { background:rgba(255,255,255,.16); }
+.vbtn:focus-visible, .vdots button:focus-visible, .vback:focus-visible { outline:3px solid #93C5FD; outline-offset:2px; }
+.vbtn[disabled] { opacity:.35; cursor:default; }
+.vbtn.pri { background:#2563EB; border-color:#2563EB; }
+.vbtn.pri:hover { background:#1D4ED8; }
+.vtop { display:flex; align-items:center; gap:10px; padding:8px 16px; background:#0A1628; color:#fff; font-family:'DM Sans',system-ui,sans-serif; }
+.vtop .vsp { flex:1; }
+.vback { display:inline-flex; align-items:center; gap:6px; color:#fff; text-decoration:none; font:600 14px/1 'DM Sans',system-ui,sans-serif; padding:10px 12px 10px 6px; border-radius:10px; min-height:40px; }
+.vback:hover { background:rgba(255,255,255,.1); }
+.vlogo { font-family:'Outfit',sans-serif; font-weight:700; letter-spacing:-.4px; color:#fff; font-size:18px; margin-right:6px; }
+.vlogo span { color:#2563EB; }
+.cnt { font:600 14px/1 'DM Sans',system-ui,sans-serif; color:rgba(255,255,255,.8); white-space:nowrap; }
+
+/* ---- web layout overrides: the print pages become responsive cards ---- */
+html { scroll-behavior:smooth; scroll-padding-top:70px; }
+html, body { background:#0A1628; }
+body { font-size:15.68px; }
+.vtop { position:sticky; top:0; z-index:20; border-bottom:1px solid rgba(255,255,255,.1); }
+.wrapper { width:min(100%, 940px); margin:0 auto; padding:24px 16px 48px; }
+.page { width:100%; height:auto; overflow:visible; padding:clamp(24px, 5.5vw, 62px); margin:0 0 24px !important; border-radius:18px; box-shadow:0 10px 40px rgba(0,0,0,.35); break-after:auto; page-break-after:auto; }
+.page.dark { box-shadow:0 0 0 1px rgba(255,255,255,.1), 0 10px 40px rgba(0,0,0,.35); }
+.page .lead { max-width:none; }
+.cover h1 { font-size:clamp(40px, 9vw, 68px); }
+.cover .sub { max-width:none; }
+.cover .stats { margin-top:32px; }
+.cover .doc-type { margin-top:40px; }
+.cover .meta { gap:16px; flex-wrap:wrap; }
+.toc { max-width:none; }
+.toc a { color:inherit; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.25); }
+.toc a:hover { border-bottom-color:#fff; }
+.pfoot { position:static; margin-top:28px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; }
+.dark .pfoot { border-top-color:rgba(255,255,255,.14); }
+.cta-box { margin-top:28px; }
+.runhead { gap:12px; flex-wrap:wrap; }
+.tw { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:10px; border-radius:10px; }
+.tw table { margin-top:0 !important; min-width:560px; }
+.tw:focus-visible { outline:3px solid #93C5FD; }
+.endbar { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; padding:8px 0 0; }
+.endbar .vbtn { font-size:15px; padding:14px 20px; }
+@media (max-width: 760px) {
+  .qa-grid, .t3, .two, .cta-box, .cert-strip { grid-template-columns:1fr; }
+  .t2 { grid-template-columns:1fr; }
+  .t4, .cover .stats { grid-template-columns:1fr 1fr; }
+  .journey { grid-template-columns:repeat(3, 1fr); }
+  ul.ck.c2 { grid-template-columns:1fr; }
+  .toc ol { grid-template-columns:1fr; }
+  .cert-mini { max-width:180px; }
+  .vlogo { display:none; }
+  .vbtn .lbl.x { display:none; }
+}
+@media (max-width: 420px) { .vtop { padding:6px 10px; } .vbtn { padding:10px 11px; } }
+@media print { .vtop, .endbar { display:none; } html, body { background:#fff; } }
+</style>
+</head>
+<body>
+<header class="vtop">
+  <a class="vback" href="/local-authority"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back to overview</span></a>
+  <span class="vsp"></span>
+  <a class="vbtn" href="/assets/local-authority/Blue_Digix_Local_Authority_Product_Specification.pdf" download aria-label="Download PDF" title="Download PDF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 17v3h16v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl x">Download PDF</span></a>
+</header>
+<main class="wrapper" id="top">
+
+
+
+<section class="page dark cover">
+  <div class="logo">Blue<span>Digix</span></div>
+  <div class="doc-type">Product Specification &amp; Deliverables · Version 1.0</div>
+  <h1>Local Authority Websites</h1>
+  <p class="sub">Substantial, research-led educational websites built around your services, your customers' questions and the area you serve. Each one is designed to help new customers find your business through organic search.</p>
+  <div class="toc">
+    <div class="toc-h">Inside this specification</div>
+    <ol>
+      <li><b>A</b><a href="#sec-a">Content production</a></li><li><b>B</b><a href="#sec-b">Keyword and market research</a></li><li><b>C</b><a href="#sec-c">Website architecture</a></li><li><b>D</b><a href="#sec-d">Technical SEO</a></li>
+      <li><b>E</b><a href="#sec-e">Professional website design</a></li><li><b>F</b><a href="#sec-f">Customer conversion pathways</a></li><li><b>G</b><a href="#sec-g">Quality assurance</a></li><li><b>H</b><a href="#sec-h">Ownership and delivery</a></li>
+      <li><b>I</b><a href="#sec-i">Hosting and technical management</a></li><li><b>J</b><a href="#sec-j">Package comparison</a></li><li><b>K</b><a href="#sec-k">Our commitment</a></li>
+    </ol>
+  </div>
+  <div class="stats">
+    <div><div class="stat">40+</div><div class="stat-l">original editorial articles in every website</div></div>
+    <div><div class="stat">1,000+</div><div class="stat-l">words in every editorial article</div></div>
+    <div><div class="stat">40,000+</div><div class="stat-l">words of editorial content per website</div></div>
+    <div><div class="stat">Every</div><div class="stat-l">article planned from its own keyword research</div></div>
+  </div>
+  <div class="meta"><div>Blue Digix, LLC · New York City<br><a href="/local-authority">bluedigix.com/local-authority</a> · <a href="mailto:paul@bluedigix.com">paul@bluedigix.com</a> · <a href="tel:+19179935091">(917) 993-5091</a></div><div>December 2026</div></div>
+</section>
+
+
+<section class="page">
+  <div class="runhead"><span class="logo">Blue<span>Digix</span></span><span>Local Authority Websites · Product Specification</span></div>
+  <div class="section">
+    <div class="eyebrow">At a glance</div>
+    <h2>What you're buying</h2>
+    <p class="lead">Before people hire a local service business, many of them search for answers: why is this happening, what will it cost, what are my options? A Local Authority Website is a dedicated educational resource that answers those questions in depth, then gives readers who need professional help a clear route to your business.</p>
+    <p class="lead" style="margin-top:8px;">It's an additional customer-acquisition resource. Your existing website stays exactly as it is, and there's no ongoing SEO retainer and no per-lead charge.</p>
+  </div>
+  <div class="section">
+    <h3 style="margin-bottom:10px;">Every Local Authority Website includes</h3>
+    <ul class="ck c2">
+      <li>A minimum of 40 original editorial articles</li>
+      <li>More than 1,000 words of substantive content per article</li>
+      <li>More than 40,000 words of editorial content in total</li>
+      <li>Individual keyword research for every article</li>
+      <li>A defined search objective for every article</li>
+      <li>Content specific to your services and audience</li>
+      <li>Geographic market research for your service territory</li>
+      <li>Comprehensive topic-cluster planning</li>
+      <li>Strategic internal linking</li>
+      <li>Professionally designed website architecture</li>
+      <li>Technical on-page SEO</li>
+      <li>Mobile-responsive design</li>
+      <li>Clear pathways to contact your business</li>
+      <li>Independent pre-launch quality assurance</li>
+      <li>Complete source files on final payment</li>
+      <li>A Website Production Certificate</li>
+    </ul>
+    <p class="small" style="margin-top:10px;">Supporting pages (contact, about, navigation and legal pages) don't count toward the 40-article minimum.</p>
+  </div>
+  <div class="section">
+    <h3>Packages</h3>
+    <div class="tw"><table class="pkg">
+      <thead><tr><th></th><th>1 website</th><th>5 websites</th><th>10 websites</th></tr></thead>
+      <tbody>
+        <tr><td>Minimum editorial articles</td><td>40</td><td>200</td><td>400</td></tr>
+        <tr class="money"><td>One-time production fee</td><td>$1,000</td><td>$3,000</td><td>$5,000</td></tr>
+        <tr class="money"><td>Monthly hosting and domain management</td><td>$25</td><td>$49</td><td>$79</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin-top:8px;">We recommend a package after researching your business, services and market. The full comparison is in section J.</p>
+  </div>
+  <div class="pfoot"><span>Blue Digix, LLC · <a href="/local-authority">bluedigix.com/local-authority</a></span></div>
+</section>
+
+
+<section class="page">
+  <div class="runhead"><span class="logo">Blue<span>Digix</span></span><span>Local Authority Websites · Product Specification</span></div>
+  <div class="section">
+    <h2 id="sec-a"><span class="sec">A</span>Content production</h2>
+    <div class="tw"><table class="fb">
+      <thead><tr><th>Feature</th><th>What it means for you</th></tr></thead>
+      <tbody>
+        <tr><td>Minimum of 40 original editorial articles</td><td>Comprehensive coverage of the questions your customers ask</td></tr>
+        <tr><td>More than 1,000 words per article</td><td>Substantial, genuinely informative resources, not thin pages</td></tr>
+        <tr><td>More than 40,000 words per website</td><td>A resource with real depth on its subject</td></tr>
+        <tr><td>Original content</td><td>Written for your website only and never reused for another client</td></tr>
+        <tr><td>Service-specific content</td><td>Subjects chosen around the services you actually provide</td></tr>
+        <tr><td>Geographic research</td><td>Specific to your service territory</td></tr>
+        <tr><td>Informational and commercial search intent</td><td>Helps people understand a problem, then decide what to do about it</td></tr>
+        <tr><td>Comprehensive subject coverage</td><td>Readers find the next answer without leaving the site</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">We never reach article or word counts through filler, repetition, artificial location variations or duplicated websites. A website concept is only recommended when there are enough genuine consumer questions to support it.</p>
+  </div>
+  <div class="section">
+    <h2 id="sec-b"><span class="sec">B</span>Keyword and market research</h2>
+    <div class="tw"><table class="fb">
+      <thead><tr><th>Feature</th><th>What it means for you</th></tr></thead>
+      <tbody>
+        <tr><td>Research using DataForSEO search data</td><td>Content decisions informed by actual search behavior</td></tr>
+        <tr><td>A keyword objective for every article</td><td>Every article has a defined job within the website</td></tr>
+        <tr><td>Search volume estimates</td><td>Effort focused where there is demand</td></tr>
+        <tr><td>Keyword difficulty</td><td>Realistic targets for a new website</td></tr>
+        <tr><td>Search intent</td><td>Each article matches what the searcher is trying to do</td></tr>
+        <tr><td>Long-tail opportunities</td><td>Specific questions that broad websites often miss</td></tr>
+        <tr><td>Geographic market research</td><td>For your territory; local and national labeled</td></tr>
+        <tr><td>Topic-cluster planning</td><td>A coherent resource rather than scattered blog posts</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin-top:8px;">Search volume and difficulty figures are third-party estimates, each labeled local or national. Where local data is limited, your research summary says so and explains how relevance was established. We never manufacture figures.</p>
+    <p class="small" style="margin-top:6px;">A worked local example, with local and national data labeled, follows on the next page.</p>
+  </div>
+  <div class="pfoot"><span>Blue Digix, LLC · <a href="/local-authority">bluedigix.com/local-authority</a></span></div>
+</section>
+
+
+<section class="page">
+  <div class="runhead"><span class="logo">Blue<span>Digix</span></span><span>Local Authority Websites · Product Specification</span></div>
+  <div class="section">
+    <h2 id="sec-b-example"><span class="sec">B</span>Research example: water heaters in Phoenix, AZ</h2>
+    <p class="small" style="margin:6px 0 10px;">Five of the 40 phrases researched for this demonstration. Phoenix volume is local; difficulty and intent exist only nationally and are labeled so.</p>
+    <div class="tw"><table class="fb"><thead><tr><th>Search phrase</th><th>Phoenix-local searches / month</th><th>Difficulty, US-national (0 to 100)</th><th>Intent, US-national</th></tr></thead><tbody><tr><td>water heater repair near me</td><td>720</td><td>8</td><td>Commercial</td></tr><tr><td>water heater replacement</td><td>480</td><td>22</td><td>Transactional</td></tr><tr><td>water heater replacement cost</td><td>210</td><td>12</td><td>Informational</td></tr><tr><td>tankless water heater cost</td><td>210</td><td>9</td><td>Commercial</td></tr><tr><td>water heater leaking</td><td>140</td><td>6</td><td>Informational</td></tr></tbody></table></div>
+    <p class="small" style="margin-top:10px;">Across the 39 of 40 phrases with Phoenix data, local volume totals about 3,510 searches a month: small, as expected for one city. A website is justified by covering many distinct questions well, not by any one page's volume. Phoenix &ldquo;water heater replacement&rdquo; ranges from 210 a month (April to June) to 1,000 (October 2026). Several phrase variants share one intent, so we plan one article per distinct intent, not one per phrase.</p>
+    <p class="small" style="margin-top:6px;">Phoenix volumes: Google Ads, city of Phoenix, AZ (rounded; &ldquo;10&rdquo; means about 10 or fewer), December 5, 2026. Difficulty and intent: DataForSEO Labs, US-national only; no city-level difficulty or intent exists. This shows our research method, not a traffic, ranking or inquiry estimate.</p>
+  </div>
+  <div class="pfoot"><span>Blue Digix, LLC · <a href="/local-authority">bluedigix.com/local-authority</a></span></div>
+</section>
+
+
+<section class="page">
+  <div class="runhead"><span class="logo">Blue<span>Digix</span></span><span>Local Authority Websites · Product Specification</span></div>
+  <div class="section">
+    <h2 id="sec-c"><span class="sec">C</span>Website architecture</h2>
+    <div class="tw"><table class="fb">
+      <thead><tr><th>Feature</th><th>What it means for you</th></tr></thead>
+      <tbody>
+        <tr><td>Dedicated subject-matter focus</td><td>A clear, credible resource on one subject</td></tr>
+        <tr><td>Organized content categories and hubs</td><td>Readers can browse by topic</td></tr>
+        <tr><td>Logical website hierarchy</td><td>Easy for people and search engines to follow</td></tr>
+        <tr><td>Strategic internal linking</td><td>Helps visitors discover related information</td></tr>
+        <tr><td>Distinct purposes for multiple websites</td><td>Each website earns its place, with no overlap between them</td></tr>
+        <tr><td>Navigation and content discovery</td><td>Readers keep learning, and keep seeing your business</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="section">
+    <h2 id="sec-d"><span class="sec">D</span>Technical SEO</h2>
+    <p class="lead" style="margin-bottom:12px;">Every page is built so that search engines can discover, crawl and interpret it.</p>
+    <ul class="ck c2">
+      <li>Unique page titles</li>
+      <li>Meta descriptions</li>
+      <li>Logical heading structure</li>
+      <li>Descriptive URLs</li>
+      <li>XML sitemap</li>
+      <li>Robots.txt configuration</li>
+      <li>Canonical URL configuration</li>
+      <li>Structured data, where applicable</li>
+      <li>Descriptive image alt text</li>
+      <li>Search engine submission</li>
+    </ul>
+  </div>
+  <div class="section">
+    <div class="tiles t3">
+      <div class="tile cool"><h3>Built on static architecture</h3><p>Fast-loading pages with fewer moving parts to break or maintain.</p></div>
+      <div class="tile cool"><h3>Mobile first</h3><p>Designed for the phone your customer is holding when the problem happens.</p></div>
+      <div class="tile cool"><h3>Checked before launch</h3><p>Every technical item above is verified in the pre-launch audit.</p></div>
+    </div>
+  </div>
+  <div class="pfoot"><span>Blue Digix, LLC · <a href="/local-authority">bluedigix.com/local-authority</a></span></div>
+</section>
+
+
+<section class="page">
+  <div class="runhead"><span class="logo">Blue<span>Digix</span></span><span>Local Authority Websites · Product Specification</span></div>
+  <div class="section">
+    <h2 id="sec-e"><span class="sec">E</span>Professional website design</h2>
+    <div class="tw"><table class="fb">
+      <thead><tr><th>Feature</th><th>What it means for you</th></tr></thead>
+      <tbody>
+        <tr><td>Professional visual presentation</td><td>A resource that looks as credible as the information in it</td></tr>
+        <tr><td>Responsive desktop, tablet and mobile layouts</td><td>Easy to use on any device</td></tr>
+        <tr><td>Performance-focused static architecture</td><td>Fast pages that don't keep visitors waiting</td></tr>
+        <tr><td>Clear navigation</td><td>Readers find what they need quickly</td></tr>
+        <tr><td>Appropriate visual elements</td><td>Tables, comparisons and diagrams that make answers clearer</td></tr>
+        <tr><td>Supporting trust and informational pages</td><td>Readers can see who publishes the site and why</td></tr>
+        <tr><td>Accessibility-conscious design</td><td>Readable and usable for more of your potential customers</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="section">
+    <h2 id="sec-f"><span class="sec">F</span>Customer conversion pathways</h2>
+    <p class="lead">Every website is designed to move a reader from learning to contacting you when they need professional help.</p>
+    <div class="journey"><div>Consumer problem</div><div>Google search</div><div>Helpful article</div><div>Related guides</div><div>Professional help</div><div>Inquiry to you</div></div>
+    <div class="tw"><table class="fb" style="margin-top:12px;">
+      <thead><tr><th>Feature</th><th>What it means for you</th></tr></thead>
+      <tbody>
+        <tr><td>Relevant calls to action</td><td>Readers are invited to contact you at the right moment</td></tr>
+        <tr><td>Links to your existing website</td><td>Visitors can see your services, reviews and brand</td></tr>
+        <tr><td>Contact pathways</td><td>Phone and quote-request routes that go straight to you</td></tr>
+        <tr><td>Appropriate service recommendations</td><td>Clear guidance on when a job needs a professional</td></tr>
+        <tr><td>Clearly identified business relationship</td><td>Every site states that it is published for your business</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin-top:8px;">Not every reader becomes a customer. The websites are designed to create additional opportunities to be found and contacted.</p>
+  </div>
+  <div class="pfoot"><span>Blue Digix, LLC · <a href="/local-authority">bluedigix.com/local-authority</a></span></div>
+</section>
+
+
+<section class="page">
+  <div class="runhead"><span class="logo">Blue<span>Digix</span></span><span>Local Authority Websites · Product Specification</span></div>
+  <div class="section">
+    <h2 id="sec-g"><span class="sec">G</span>Quality assurance</h2>
+    <p class="lead">Before launch, every website goes through a quality-assurance audit that is separate from the production process. It checks each agreed deliverable against the specification in your proposal.</p>
+    <div class="qa-grid">
+      <div class="qa"><span class="n">1</span><div><b>Article count</b><span>At least 40 editorial articles</span></div></div>
+      <div class="qa"><span class="n">2</span><div><b>Word count, per article</b><span>Every article checked individually</span></div></div>
+      <div class="qa"><span class="n">3</span><div><b>Keyword research coverage</b><span>Every article has a documented objective</span></div></div>
+      <div class="qa"><span class="n">4</span><div><b>Editorial and factual accuracy</b><span>Claims checked against sources</span></div></div>
+      <div class="qa"><span class="n">5</span><div><b>Link validation</b><span>Internal and external links tested</span></div></div>
+      <div class="qa"><span class="n">6</span><div><b>Responsive rendering</b><span>Desktop, tablet and mobile</span></div></div>
+      <div class="qa"><span class="n">7</span><div><b>Metadata</b><span>Titles and descriptions on every page</span></div></div>
+      <div class="qa"><span class="n">8</span><div><b>Canonical URLs</b><span>Correct on every page</span></div></div>
+      <div class="qa"><span class="n">9</span><div><b>Sitemap</b><span>Complete and valid</span></div></div>
+      <div class="qa"><span class="n">10</span><div><b>Structured data</b><span>Validated where applicable</span></div></div>
+      <div class="qa"><span class="n">11</span><div><b>Navigation and calls to action</b><span>Every pathway to you tested</span></div></div>
+      <div class="qa"><span class="n">12</span><div><b>Independent production audit</b><span>Overall sign-off before launch</span></div></div>
+    </div>
+  </div>
+  <div class="tiles t3" style="margin-bottom:4px;">
+    <div class="tile soft"><h3>Measured, not estimated</h3><p>Article counts and word counts are measured from the finished website, not taken from drafts.</p></div>
+    <div class="tile soft"><h3>Shortfalls are corrected</h3><p>Article count, words per article and total editorial words are mandatory acceptance checks. Any article below the minimum is corrected before delivery; anything still differing from the agreed specification is listed on the certificate.</p></div>
+    <div class="tile soft"><h3>You approve last</h3><p>The final payment is due only after you've reviewed the completed work and accepted it.</p></div>
+  </div>
+  <div class="cert-strip">
+    <div class="cert-mini"><b>Website Production Certificate</b><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i><span class="ok">AUDIT COMPLETE</span></div>
+    <div><h3>You receive a Website Production Certificate</h3><p>For each completed website, a certificate records the measured results: total articles, total words, articles above the minimum length, keyword coverage, validation results and any agreed exceptions. You review it before approving completion.</p><p style="margin-top:6px;font-size:12.25px;color:rgba(255,255,255,0.55);">The certificate documents production deliverables. It is not an SEO performance certificate, a third-party accreditation or a guarantee of rankings.</p></div>
+  </div>
+  <div class="pfoot"><span>Blue Digix, LLC · <a href="/local-authority">bluedigix.com/local-authority</a></span></div>
+</section>
+
+
+<section class="page">
+  <div class="runhead"><span class="logo">Blue<span>Digix</span></span><span>Local Authority Websites · Product Specification</span></div>
+  <div class="section">
+    <h2 id="sec-h"><span class="sec">H</span>Ownership and delivery</h2>
+    <div class="two" style="margin-top:10px;">
+      <ul class="ck">
+        <li>You own the websites and content outright</li>
+        <li>Complete source files on final payment</li>
+        <li>No changes to your existing business website</li>
+      </ul>
+      <ul class="ck">
+        <li>No ongoing SEO management retainer</li>
+        <li>No per-lead charges</li>
+        <li>Domains and hosting managed by Blue Digix</li>
+      </ul>
+    </div>
+    <p class="note">Blue Digix purchases, owns and manages the domains and provides hosting as part of the monthly service. If you later want to host independently or acquire a domain, we can discuss a transfer case by case.</p>
+  </div>
+  <div class="section">
+    <h2 id="sec-i"><span class="sec">I</span>Hosting and technical management</h2>
+    <p class="lead" style="margin-bottom:12px;">Monthly hosting and domain management begins when your websites launch. It is a standard part of the service.</p>
+    <div class="two">
+      <div class="tile soft"><h3 style="margin-bottom:8px;">Included every month</h3>
+        <ul class="ck">
+          <li>Standard domain registration</li>
+          <li>Standard annual domain renewals</li>
+          <li>Static website hosting</li>
+          <li>HTTPS (SSL) with automatic certificate renewal</li>
+          <li>DNS management</li>
+          <li>Website backups</li>
+          <li>Hosting-related technical support</li>
+        </ul></div>
+      <div class="tile"><h3 style="margin-bottom:8px;">Not part of the monthly fee</h3>
+        <ul class="ck x">
+          <li>Ongoing SEO management</li>
+          <li>New content production</li>
+          <li>Unlimited revisions</li>
+          <li>Marketing consulting</li>
+          <li>Premium domain names (priced separately)</li>
+        </ul>
+        <p class="small" style="margin-top:12px;">The monthly fee covers hosting, domain renewal and HTTPS. It isn't a marketing retainer.</p></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="tiles t2">
+      <div class="tile cool"><h3>What the source files include</h3><p>The complete static website: every page and article, images, stylesheets, sitemap and configuration files, delivered as a single archive on final payment.</p></div>
+      <div class="tile cool"><h3>If you stop hosting with us</h3><p>You keep your websites and content. Domains remain with Blue Digix unless a transfer is agreed separately. Full terms are set out in your agreement.</p></div>
+    </div>
+  </div>
+  <div class="pfoot"><span>Blue Digix, LLC · <a href="/local-authority">bluedigix.com/local-authority</a></span></div>
+</section>
+
+
+<section class="page">
+  <div class="runhead"><span class="logo">Blue<span>Digix</span></span><span>Local Authority Websites · Product Specification</span></div>
+  <div class="section">
+    <h2 id="sec-j"><span class="sec">J</span>Package comparison</h2>
+    <div class="tw"><table class="pkg">
+      <thead><tr><th>Deliverable</th><th>1 website</th><th>5 websites</th><th>10 websites</th></tr></thead>
+      <tbody>
+        <tr><td>Minimum editorial articles</td><td>40</td><td>200</td><td>400</td></tr>
+        <tr><td>Editorial content</td><td>40,000+ words</td><td>200,000+ words</td><td>400,000+ words</td></tr>
+        <tr><td>Keyword-researched articles</td><td>40</td><td>200</td><td>400</td></tr>
+        <tr><td>Professional website builds</td><td>1</td><td>5</td><td>10</td></tr>
+        <tr><td>Independent website QA reviews</td><td>1</td><td>5</td><td>10</td></tr>
+        <tr><td>Website Production Certificates</td><td>1</td><td>5</td><td>10</td></tr>
+        <tr class="money"><td>One-time production fee</td><td>$1,000</td><td>$3,000</td><td>$5,000</td></tr>
+        <tr class="money"><td>Monthly hosting and domain management</td><td>$25</td><td>$49</td><td>$79</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin-top:8px;">Payment: 50% upon agreement and before production begins; 50% upon completion and acceptance. Hosting begins at launch. We recommend a package only after researching your business and market, and we'll recommend fewer websites when fewer make sense. More websites means more distinct subjects covered, not multiplied results.</p>
+  </div>
+  <div class="section">
+    <h2 id="sec-k"><span class="sec">K</span>Our commitment</h2>
+    <div class="two" style="margin-top:8px;">
+      <div class="tile cool"><h3>What we guarantee</h3><p style="font-size:14.04px;">The agreed production deliverables, not search performance. Every website is audited against them, and the results are recorded on its Website Production Certificate before you're asked to approve completion and make the final payment.</p></div>
+      <div class="tile soft"><h3>What no one can guarantee</h3><p style="font-size:14.04px;">Search engine indexing, rankings, ranking timelines, website traffic, customer inquiries, sales or revenue. Organic search results vary, and Google decides where pages appear.</p></div>
+    </div>
+  </div>
+  <div class="cta-box">
+    <div><h3>See what we'd build for your business</h3><p>Send your website, your primary services and your service area. We'll research your market and reply by email with recommended concepts. No sales call is required.</p></div>
+    <div class="links"><a href="mailto:paul@bluedigix.com?subject=Local%20Authority%20Websites%20-%20website%20opportunities">paul@bluedigix.com</a><br><a href="tel:+19179935091">(917) 993-5091</a><br><a href="/local-authority">bluedigix.com/local-authority</a></div>
+  </div>
+  <div class="pfoot"><span>Blue Digix, LLC · Specification v1.0 · December 2026</span></div>
+</section>
+
+
+<div class="endbar">
+  <a class="vbtn pri" href="/local-authority#start">Request Your Website Strategy</a>
+  <a class="vbtn" href="/local-authority">Back to overview</a>
+  <a class="vbtn" href="/local-authority/presentation">View the overview presentation</a>
+  <a class="vbtn" href="/assets/local-authority/Blue_Digix_Local_Authority_Product_Specification.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 17v3h16v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Download PDF</span></a>
+</div>
+</main>
+</body>
+</html>

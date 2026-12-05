@@ -11,3 +11,13 @@
 
 /assets/local-authority/*.pdf
   X-Robots-Tag: noindex, follow
+
+# Browser-based sales presentation and specification (Paul t493u, 2026-12-05): same first-publish noindex.
+/local-authority/*
+  X-Robots-Tag: noindex, follow
+
+/local-authority-presentation.html
+  X-Robots-Tag: noindex, follow
+
+/local-authority-specifications.html
+  X-Robots-Tag: noindex, follow

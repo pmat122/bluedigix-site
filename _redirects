@@ -16,6 +16,8 @@
 # Clean URLs
 /contact          /contact.html          200
 /local-authority    /local-authority.html  200
+/local-authority/presentation    /local-authority-presentation.html    200
+/local-authority/specifications    /local-authority-specifications.html    200
 /7min             /go/7min               302
 
 # Canonical consolidation — redirect alternate slugs to canonical versions
