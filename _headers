@@ -1,0 +1,13 @@
+# First-publish noindex for Local Authority Websites (Paul t491u, 2026-12-05).
+# Scoped only to this page and its sales PDFs. Do not Disallow these paths in
+# robots.txt — crawlers must be able to fetch them in order to honor noindex.
+# Remove or narrow these headers when the page is approved for public discovery.
+
+/local-authority
+  X-Robots-Tag: noindex, follow
+
+/local-authority.html
+  X-Robots-Tag: noindex, follow
+
+/assets/local-authority/*.pdf
+  X-Robots-Tag: noindex, follow
