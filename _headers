@@ -21,3 +21,11 @@
 
 /local-authority-specifications.html
   X-Robots-Tag: noindex, follow
+
+# Websites offer page: noindex at first publish (release package, 2026-12-16). Remove when search indexing is approved.
+/websites
+  X-Robots-Tag: noindex, nofollow
+/websites.html
+  X-Robots-Tag: noindex, nofollow
+/website-request-received.html
+  X-Robots-Tag: noindex, nofollow
